@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier Reliability Scorecard — free inventory tool | InventoryX</title>
+  <meta name="description" content="Measure each supplier against your own receipts: realized lead time, p80 and p90, on-time, in-full, OTIF and rejection rate.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Supplier Reliability Scorecard</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 06</p>
+      <h1>Supplier Reliability Scorecard</h1>
+      <p class="hero__sub">Stop planning on the quote. Compare your planned lead time with what actually happened, supplier by supplier.</p>
+    </header>
+
+    <div class="tool">
+      <div class="stack">
+        <section class="panel" aria-label="Supplier inputs">
+          <div class="panelHead">
+            <h2 class="panelTitle">Upload or paste receipts</h2>
+            <p class="panelMeta">One row per receipt line</p>
+          </div>
+          <div class="downloadRow">
+            <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+            <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+          </div>
+          <p class="help">Columns: supplier, sku, qty_ordered, order_date, expected_date, received_date, qty_received, qty_rejected. A missing received_date means the line is still open and is censored, not counted as late. A received_date before order_date is rejected as a data error.</p>
+          <div class="field">
+            <label class="label" for="sup-file">CSV file</label>
+            <input id="sup-file" class="fileInput" type="file" accept=".csv,text/csv">
+            <p class="dropHint" id="sup-hint">No file selected. You can also paste below.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="sup-paste">Or paste CSV rows</label>
+            <textarea class="textarea" id="sup-paste" rows="6" placeholder="supplier,sku,qty_ordered,order_date,expected_date,received_date,qty_received,qty_rejected&#10;Acme,A-1001,300,2026-01-05,2026-02-02,2026-01-29,300,0"></textarea>
+          </div>
+          <div class="rowThree">
+            <div class="field">
+              <label class="label" for="sup-planned">Planned lead time</label>
+              <input class="input" id="sup-planned" type="number" min="0" value="28">
+            </div>
+            <div class="field">
+              <label class="label" for="sup-grace">Grace days</label>
+              <input class="input" id="sup-grace" type="number" min="0" max="7" value="0">
+            </div>
+            <div class="field">
+              <label class="label" for="sup-tol">In-full tolerance %</label>
+              <input class="input" id="sup-tol" type="number" min="0" max="10" value="0">
+            </div>
+          </div>
+          <div id="sup-error" aria-live="polite"></div>
+        </section>
+
+        <div id="sup-results"></div>
+      </div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>Realized lead time is measured from order date to received date. This measures your suppliers against your own receipts, not a market benchmark.</p>
+      <p><a href="https://getinventoryx.com/tool/supplier-reliability-scorecard" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

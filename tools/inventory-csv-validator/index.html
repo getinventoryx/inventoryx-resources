@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory CSV Validator — free inventory tool | InventoryX</title>
+  <meta name="description" content="Check an inventory CSV before you import it: duplicate keys, unparseable quantities, location mismatches and a readiness score.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Inventory CSV Validator</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 07</p>
+      <h1>Inventory CSV Validator</h1>
+      <p class="hero__sub">Find the rows that will fail, or quietly corrupt stock, before you import the file.</p>
+    </header>
+
+    <div class="tool">
+      <div class="stack">
+        <section class="panel" aria-label="Validator upload">
+          <div class="panelHead">
+            <h2 class="panelTitle">Check a CSV before import</h2>
+            <p class="panelMeta">Nothing leaves your browser</p>
+          </div>
+          <div class="downloadRow">
+            <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+            <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+          </div>
+          <p class="help">Columns: handle, option1_value, sku, location, on_hand, committed, unavailable, available. Only on_hand (or quantity) is required. Duplicate variant + location keys, text quantities and location case mismatches are the usual import failures.</p>
+          <div class="field">
+            <label class="label" for="val-file">CSV file</label>
+            <input id="val-file" class="fileInput" type="file" accept=".csv,text/csv">
+            <p class="dropHint" id="val-hint">No file selected.</p>
+          </div>
+          <div id="val-error" aria-live="polite"></div>
+        </section>
+
+        <div id="val-results"></div>
+      </div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>Readiness = clean rows ÷ total rows. Error = will fail or corrupt stock; warning = will import but may not be what you meant; info = expected. Runs entirely in your browser.</p>
+      <p><a href="https://getinventoryx.com/tool/inventory-csv-validator" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

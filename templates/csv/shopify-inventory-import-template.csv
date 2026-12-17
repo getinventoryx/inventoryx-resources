@@ -1,0 +1,8 @@
+Handle,Title,Option 1 Name,Option 1 Value,Option 2 Name,Option 2 Value,Option 3 Name,Option 3 Value,SKU,HS Code,COO,Location,Bin name,Incoming (not editable),Unavailable (not editable),Committed (not editable),Available (not editable),On hand (current),On hand (new),Variant Packed Length,Variant Packed Width,Variant Packed Height,Variant Packed Dimension Unit
+organic-cotton-tee,Organic Cotton Tee,Color,Black,Size,M,,,TEE-ORG-BLK-M,,PT,Warehouse A,A-01-2,0,0,6,114,120,126,,,,
+organic-cotton-tee,Organic Cotton Tee,Color,Black,Size,M,,,TEE-ORG-BLK-M,,PT,Warehouse B,B-03-1,0,0,0,35,35,,,,,
+organic-cotton-tee,Organic Cotton Tee,Color,White,Size,M,,,TEE-ORG-WHT-M,,PT,Warehouse A,A-01-3,0,0,14,81,95,,,,,
+canvas-tote-bag,Canvas Tote Bag,Title,Default Title,,,,,TOTE-NAT-01,,IN,Warehouse A,A-04-2,0,0,18,192,210,,,,,
+soy-candle,Soy Candle,Scent,Cedar,Size,8 oz,,,CANDLE-SOY-8OZ,,CN,Warehouse B,B-02-4,0,0,22,158,180,,,,,
+soy-candle,Soy Candle,Scent,Cedar,Size,8 oz,,,CANDLE-SOY-8OZ,,CN,Store NYC,S-01-1,0,0,0,0,Not stocked,24,,,,
+soy-candle,Soy Candle,Scent,Citrus,Size,4 oz,,,CANDLE-SOY-4OZ,,CN,Warehouse B,B-02-5,0,0,9,81,90,,,,,

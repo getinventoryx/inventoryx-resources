@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Aging Report — free inventory tool | InventoryX</title>
+  <meta name="description" content="Bucket stock into 0–30, 31–60, 61–90, 91–180 and 181+ days, then read the value at risk, weighted average age and oldest lines.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Inventory Aging Report</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 03</p>
+      <h1>Inventory Aging Report</h1>
+      <p class="hero__sub">How old is the value in your stock? Bucket it, weight it, and see the share that has been sitting for 91 days or more.</p>
+    </header>
+
+    <div class="tool">
+      <div class="gridWide">
+        <section class="panel" aria-label="Aging inputs">
+          <div class="panelHead">
+            <h2 class="panelTitle">Upload a CSV</h2>
+            <p class="panelMeta">Age basis printed on the result</p>
+          </div>
+          <div class="downloadRow">
+            <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+            <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+          </div>
+          <p class="help">Columns: sku, quantity, unit_cost, age_days, age_bucket. Use either an age in days or a declared bucket (0_30, 30_60, 60_90, 90_180, 180_plus, never_sold). Buckets are 0–30, 31–60, 61–90, 91–180 and 181+.</p>
+          <div class="field">
+            <label class="label" for="aging-file">CSV file</label>
+            <input id="aging-file" class="fileInput" type="file" accept=".csv,text/csv">
+            <p class="dropHint" id="aging-hint">No file selected.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="aging-carry">Carrying rate %</label>
+            <input class="input" id="aging-carry" type="number" min="0" max="60" value="25">
+          </div>
+          <p class="help">Ages are taken as supplied; the report does not re-compute age from a receipt date.</p>
+          <div id="aging-error" aria-live="polite"></div>
+        </section>
+
+        <section class="receipt" aria-label="Aging result">
+          <div id="aging-receipt" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div id="aging-detail"></div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>Runs entirely in your browser. Nothing is uploaded. Age is not remaining shelf life, and the report does not recommend a write-down.</p>
+      <p><a href="https://getinventoryx.com/tool/inventory-aging-report" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

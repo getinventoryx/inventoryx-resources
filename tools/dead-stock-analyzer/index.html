@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dead Stock Analyzer — free inventory tool | InventoryX</title>
+  <meta name="description" content="Measure the capital tied up in stock that is not moving, classify it as moving, slowing, stuck or dead, and see the break-even discount.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Dead Stock Analyzer</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 02</p>
+      <h1>Dead Stock Analyzer</h1>
+      <p class="hero__sub">A money-first view of slow stock: what it cost you, what it costs to keep, and the deepest discount that still returns cost.</p>
+    </header>
+
+    <div class="tool">
+      <div class="tabs" role="group" aria-label="Mode">
+        <button type="button" class="tab" data-mode="single" aria-pressed="true">Single SKU</button>
+        <button type="button" class="tab" data-mode="catalogue" aria-pressed="false">Whole catalogue</button>
+      </div>
+
+      <div id="mode-single">
+        <div class="gridWide">
+          <section class="panel" aria-label="Dead stock inputs">
+            <div class="panelHead">
+              <h2 class="panelTitle">Your numbers</h2>
+              <p class="panelMeta">Age basis: days since last sale</p>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="dsUnits">Units on hand</label>
+                <input class="input" id="dsUnits" type="number" value="40">
+              </div>
+              <div class="field">
+                <label class="label" for="dsCost">Unit cost</label>
+                <input class="input" id="dsCost" type="number" min="0" step="0.01" value="7.50">
+              </div>
+              <div class="field">
+                <label class="label" for="dsPrice">Retail price</label>
+                <input class="input" id="dsPrice" type="number" min="0" step="0.01" value="26.00">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="dsDays">Days since last sale</label>
+                <input class="input" id="dsDays" type="number" min="0" value="212">
+              </div>
+              <div class="field">
+                <label class="label" for="dsSold">Units sold in 90d</label>
+                <input class="input" id="dsSold" type="number" min="0" value="0">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="dsCarry">Carrying rate</label>
+                <input class="input" id="dsCarry" type="number" min="0" max="60" value="25">
+              </div>
+              <div class="field">
+                <label class="label" for="dsDiscount">Discount</label>
+                <input class="input" id="dsDiscount" type="number" min="0" max="90" value="40">
+              </div>
+              <div class="field">
+                <label class="label" for="dsSell">Sell-through</label>
+                <input class="input" id="dsSell" type="number" min="0" max="100" value="60">
+              </div>
+            </div>
+            <p class="help">Carrying rate, discount and sell-through are your assumptions, not forecasts. Leave cost blank and dollar figures are hidden rather than guessed.</p>
+          </section>
+
+          <section class="receipt" aria-label="Dead stock result">
+            <div id="ds-receipt" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="mode-catalogue" hidden>
+        <div class="stack">
+          <section class="panel" aria-label="Catalogue upload">
+            <div class="panelHead">
+              <h2 class="panelTitle">Upload a CSV</h2>
+              <p class="panelMeta">Ranked by capital at cost</p>
+            </div>
+            <div class="downloadRow">
+              <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+              <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+            </div>
+            <p class="help">Columns: sku, quantity, unit_cost, price, days_since_last_sale, units_sold_90d, age_bucket. Use either days-since-last-sale or a declared age bucket (0_30, 30_60, 60_90, 90_180, 180_plus, never_sold). Blank cost is treated as unknown, never as zero.</p>
+            <div class="field">
+              <label class="label" for="ds-file">CSV file</label>
+              <input id="ds-file" class="fileInput" type="file" accept=".csv,text/csv">
+              <p class="dropHint" id="ds-hint">No file selected.</p>
+            </div>
+            <div id="catalogue-error" aria-live="polite"></div>
+          </section>
+
+          <div id="catalogue-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>Dead means no observed sale, not worthless. Recovery is gross of fees and shipping, and sell-through is your assumption. Runs entirely in your browser.</p>
+      <p><a href="https://getinventoryx.com/tool/dead-stock-analyzer" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

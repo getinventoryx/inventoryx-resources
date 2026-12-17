@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reorder Report — free inventory tool | InventoryX</title>
+  <meta name="description" content="Turn units sold, stock on hand and lead time into a ranked buying list: velocity, days of cover, reorder point, order-by date and pack-rounded quantity.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Reorder Report</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 01</p>
+      <h1>Reorder Report</h1>
+      <p class="hero__sub">Work out what to order, how much, and when — from a CSV you fill in, not from a Shopify account.</p>
+    </header>
+
+    <div class="tool">
+      <div class="tabs" role="group" aria-label="Mode">
+        <button type="button" class="tab" data-mode="single" aria-pressed="true">Single SKU</button>
+        <button type="button" class="tab" data-mode="batch" aria-pressed="false">Whole catalogue</button>
+      </div>
+
+      <div id="mode-single">
+        <div class="gridWide">
+          <section class="panel" aria-label="Reorder inputs">
+            <div class="panelHead">
+              <h2 class="panelTitle">Your numbers</h2>
+              <p class="panelMeta">Answer updates live</p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="sku">SKU</label>
+                <input class="input" id="sku" type="text" value="A-1001">
+              </div>
+              <div class="field">
+                <label class="label" for="unitsSold">Units sold</label>
+                <input class="input" id="unitsSold" type="number" min="0" value="540">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="windowDays">Window days</label>
+                <input class="input" id="windowDays" type="number" min="1" value="90">
+              </div>
+              <div class="field">
+                <label class="label" for="oosDays">Days out</label>
+                <input class="input" id="oosDays" type="number" min="0" value="0">
+              </div>
+              <div class="field">
+                <label class="label" for="onHand">On hand</label>
+                <input class="input" id="onHand" type="number" value="84">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="leadTime">Lead time</label>
+                <input class="input" id="leadTime" type="number" min="0" value="21">
+              </div>
+              <div class="field">
+                <label class="label" for="safetyDays">Safety days</label>
+                <input class="input" id="safetyDays" type="number" min="0" value="7">
+              </div>
+              <div class="field">
+                <label class="label" for="targetCover">Target cover</label>
+                <input class="input" id="targetCover" type="number" min="1" value="30">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="onOrder">On order</label>
+                <input class="input" id="onOrder" type="number" min="0" value="0">
+              </div>
+              <div class="field">
+                <label class="label" for="casePack">Case pack</label>
+                <input class="input" id="casePack" type="number" min="1" value="12">
+              </div>
+              <div class="field">
+                <label class="label" for="moq">MOQ</label>
+                <input class="input" id="moq" type="number" min="0" value="48">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="unitCost">Unit cost</label>
+                <input class="input" id="unitCost" type="number" min="0" step="0.01" value="6.20">
+              </div>
+              <div class="field">
+                <label class="label" for="unitPrice">Unit price</label>
+                <input class="input" id="unitPrice" type="number" min="0" step="0.01" value="24.00">
+              </div>
+            </div>
+            <p class="help">Leave cost or price blank and the dollar figures are hidden rather than guessed.</p>
+          </section>
+
+          <section class="receipt" aria-label="Reorder result">
+            <div id="reorder-receipt" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="mode-batch" hidden>
+        <div class="stack">
+          <section class="panel" aria-label="Catalogue upload">
+            <div class="panelHead">
+              <h2 class="panelTitle">Upload a CSV</h2>
+              <p class="panelMeta">Runs in your browser</p>
+            </div>
+            <div class="downloadRow">
+              <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+              <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+            </div>
+            <p class="help">Columns: sku, units_sold, window_days, out_of_stock_days, on_hand, on_order, unit_cost, unit_price, lead_time_days, safety_days, target_cover_days, case_pack, moq. Required columns: sku and units_sold. Blank settings use the defaults below.</p>
+            <div class="field">
+              <label class="label" for="reorder-file">CSV file</label>
+              <input id="reorder-file" class="fileInput" type="file" accept=".csv,text/csv">
+              <p class="dropHint" id="reorder-hint">No file selected.</p>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="gLead">Default lead time</label>
+                <input class="input" id="gLead" type="number" min="0" value="21">
+              </div>
+              <div class="field">
+                <label class="label" for="gSafety">Default safety days</label>
+                <input class="input" id="gSafety" type="number" min="0" value="7">
+              </div>
+              <div class="field">
+                <label class="label" for="gCover">Default target cover</label>
+                <input class="input" id="gCover" type="number" min="1" value="30">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="gPack">Default case pack</label>
+                <input class="input" id="gPack" type="number" min="1" value="1">
+              </div>
+              <div class="field">
+                <label class="label" for="gMoq">Default MOQ</label>
+                <input class="input" id="gMoq" type="number" min="0" value="0">
+              </div>
+              <div class="field">
+                <label class="label" for="gWindow">Default window</label>
+                <input class="input" id="gWindow" type="number" min="1" value="90">
+              </div>
+            </div>
+            <div id="batch-error" aria-live="polite"></div>
+          </section>
+
+          <div id="batch-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>qty = max(0, velocity × (lead + cover + safety) − on hand − on order), rounded to pack, then raised to MOQ. Runs entirely in your browser.</p>
+      <p><a href="https://getinventoryx.com/tool/reorder-report" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

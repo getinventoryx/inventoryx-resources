@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Size-Run Purchase Order Planner — free inventory tool | InventoryX</title>
+  <meta name="description" content="Split a buy budget across sizes using your own sales curve, corrected for the days each size was out of stock.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Size-Run Purchase Order Planner</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 09</p>
+      <h1>Size-Run Purchase Order Planner</h1>
+      <p class="hero__sub">Your size curve, corrected for the sizes you ran out of, split across a buy budget and rounded to pack and MOQ.</p>
+    </header>
+
+    <div class="tool">
+      <div class="gridWide">
+        <section class="panel" aria-label="Size run inputs">
+          <div class="panelHead">
+            <h2 class="panelTitle">Planning parameters</h2>
+            <p class="panelMeta">Your curve, corrected for stockouts</p>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="sr-style">Style</label>
+              <input class="input" id="sr-style" type="text" value="CAMP-SND">
+            </div>
+            <div class="field">
+              <label class="label" for="sr-period">Period days</label>
+              <input class="input" id="sr-period" type="number" min="28" value="90">
+            </div>
+          </div>
+          <div class="rowThree">
+            <div class="field">
+              <label class="label" for="sr-budget">Buy budget (units)</label>
+              <input class="input" id="sr-budget" type="number" min="1" value="1200">
+            </div>
+            <div class="field">
+              <label class="label" for="sr-cost">Unit cost</label>
+              <input class="input" id="sr-cost" type="number" min="0" step="0.01" value="18.50">
+            </div>
+            <div class="field">
+              <label class="label" for="sr-price">Unit price</label>
+              <input class="input" id="sr-price" type="number" min="0" step="0.01" value="52.00">
+            </div>
+          </div>
+          <div class="rowThree">
+            <div class="field">
+              <label class="label" for="sr-moq">MOQ / size</label>
+              <input class="input" id="sr-moq" type="number" min="0" value="24">
+            </div>
+            <div class="field">
+              <label class="label" for="sr-pack">Case pack</label>
+              <input class="input" id="sr-pack" type="number" min="1" value="12">
+            </div>
+            <div class="field">
+              <label class="label" for="sr-policy">Rounding</label>
+              <select class="select" id="sr-policy">
+                <option value="always_up" selected>Always up</option>
+                <option value="nearest">Nearest pack</option>
+              </select>
+            </div>
+          </div>
+          <div class="downloadRow">
+            <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+            <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+          </div>
+          <div class="field">
+            <label class="label" for="sr-file">Upload size rows</label>
+            <input id="sr-file" class="fileInput" type="file" accept=".csv,text/csv">
+            <p class="dropHint" id="sr-hint">Columns: size, units_sold, size_oos_days</p>
+            <div id="sr-error" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="receipt" aria-live="polite" aria-label="Size run result">
+          <div id="sr-receipt"></div>
+        </section>
+      </div>
+
+      <section class="panel mt" aria-label="Size table">
+        <div class="panelHead">
+          <h2 class="panelTitle">Size table</h2>
+          <p class="panelMeta">Edit sold and days out of stock; the plan updates live</p>
+        </div>
+        <div class="tableWrap" tabindex="0" role="region" aria-label="Size table">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Size</th><th scope="col" class="num">Units sold</th><th scope="col" class="num">Days out</th><th scope="col" class="num">Naive share</th>
+                <th scope="col" class="num">Adj. share</th><th scope="col" class="num">Target</th><th scope="col" class="num">Order</th><th scope="col" class="num">Overage</th><th scope="col">Flag</th>
+              </tr>
+            </thead>
+            <tbody id="sr-tbody"></tbody>
+          </table>
+        </div>
+        <p class="help">The stockout correction divides sales by in-stock days, caps each size at twice its naive share, then renormalises. If you enter zero days out for every size, no adjustment is applied.</p>
+        <div class="downloadRow">
+          <button type="button" class="button" id="download-btn">Download size order CSV</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="tool-footer">
+      <p>This plans the mix, not the total. The budget is an input, and the curve is yours, corrected for the days each size was available. Runs entirely in your browser.</p>
+      <p><a href="https://getinventoryx.com/tool/size-run-purchase-order-planner" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

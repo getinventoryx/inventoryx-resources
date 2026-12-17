@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearance Markdown Planner — free inventory tool | InventoryX</title>
+  <meta name="description" content="Plan a dated markdown ladder: step prices, units and cash at each step, a fee-adjusted cost floor and the carrying cost of the plan.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Clearance Markdown Planner</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 08</p>
+      <h1>Clearance Markdown Planner</h1>
+      <p class="hero__sub">A clearance schedule built on your sell-through assumption, with a hard cost floor and no invented elasticity.</p>
+    </header>
+
+    <div class="tool">
+      <div class="gridWide">
+        <section class="panel" aria-label="Clearance inputs">
+          <div class="panelHead">
+            <h2 class="panelTitle">Your numbers</h2>
+            <p class="panelMeta">Sell-through is your assumption</p>
+          </div>
+          <div class="field">
+            <label class="label" for="cl-sku">SKU or product name</label>
+            <input class="input" id="cl-sku" type="text" value="LNS-CAMP-SND-M">
+          </div>
+          <div class="rowThree">
+            <div class="field">
+              <label class="label" for="cl-units">Units on hand</label>
+              <input class="input" id="cl-units" type="number" min="1" value="240">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-cost">Unit cost</label>
+              <input class="input" id="cl-cost" type="number" min="0" step="0.01" value="18.00">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-price">Current price</label>
+              <input class="input" id="cl-price" type="number" min="0" step="0.01" value="45.00">
+            </div>
+          </div>
+          <div class="rowThree">
+            <div class="field">
+              <label class="label" for="cl-original">Original price</label>
+              <input class="input" id="cl-original" type="number" min="0" step="0.01" value="52.00">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-clear">Clear by</label>
+              <input class="input" id="cl-clear" type="date">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-steps">Steps</label>
+              <select class="select" id="cl-steps">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="cl-mode">Sell-through mode</label>
+              <select class="select" id="cl-mode">
+                <option value="entered" selected>Entered per step</option>
+                <option value="linear">Linear assumption</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="cl-residual">Residual recovery %</label>
+              <input class="input" id="cl-residual" type="number" min="0" max="100" value="0">
+            </div>
+          </div>
+          <div class="rowThree">
+            <div class="field">
+              <label class="label" for="cl-feePct">Payment fee %</label>
+              <input class="input" id="cl-feePct" type="number" min="0" max="10" step="0.1" value="2.9">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-feeFixed">Fixed fee</label>
+              <input class="input" id="cl-feeFixed" type="number" min="0" step="0.01" value="0.30">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-carry">Carrying rate %</label>
+              <input class="input" id="cl-carry" type="number" min="0" max="100" value="25">
+            </div>
+          </div>
+
+          <div class="row" data-step="0">
+            <div class="field">
+              <label class="label" for="cl-discount-0">Step 1 discount %</label>
+              <input class="input" id="cl-discount-0" type="number" min="0" max="99" value="20">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-sell-0">Step 1 sell-through %</label>
+              <input class="input" id="cl-sell-0" type="number" min="0" max="100" value="45">
+            </div>
+          </div>
+          <div class="row" data-step="1">
+            <div class="field">
+              <label class="label" for="cl-discount-1">Step 2 discount %</label>
+              <input class="input" id="cl-discount-1" type="number" min="0" max="99" value="35">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-sell-1">Step 2 sell-through %</label>
+              <input class="input" id="cl-sell-1" type="number" min="0" max="100" value="50">
+            </div>
+          </div>
+          <div class="row" data-step="2">
+            <div class="field">
+              <label class="label" for="cl-discount-2">Step 3 discount %</label>
+              <input class="input" id="cl-discount-2" type="number" min="0" max="99" value="50">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-sell-2">Step 3 sell-through %</label>
+              <input class="input" id="cl-sell-2" type="number" min="0" max="100" value="65">
+            </div>
+          </div>
+          <div class="row" data-step="3" hidden>
+            <div class="field">
+              <label class="label" for="cl-discount-3">Step 4 discount %</label>
+              <input class="input" id="cl-discount-3" type="number" min="0" max="99" value="65">
+            </div>
+            <div class="field">
+              <label class="label" for="cl-sell-3">Step 4 sell-through %</label>
+              <input class="input" id="cl-sell-3" type="number" min="0" max="100" value="70">
+            </div>
+          </div>
+          <p class="help">If the fields are empty, or the SKU is already under water, the plan is blocked rather than producing a misleading ladder. Fees are a placeholder: confirm your own rate.</p>
+        </section>
+
+        <section class="receipt" aria-live="polite" aria-label="Clearance result">
+          <div id="cl-receipt"></div>
+        </section>
+      </div>
+
+      <div id="cl-ladder"></div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>Discounts are off the current price, cumulatively, never off the previous step. This is a schedule of prices and assumptions, not a forecast.</p>
+      <p><a href="https://getinventoryx.com/tool/clearance-markdown-planner" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

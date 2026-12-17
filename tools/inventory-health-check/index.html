@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Health Check — free inventory tool | InventoryX</title>
+  <meta name="description" content="Score inventory health across stockout risk, aged cash, reorder coverage, data quality and concentration, with every weight and anchor published.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Inventory Health Check</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 04</p>
+      <h1>Inventory Health Check</h1>
+      <p class="hero__sub">A 0–100 score, five dimension bars and a ranked fix list — self-reported in a minute, or computed from your own CSV.</p>
+    </header>
+
+    <div class="tool">
+      <div class="tabs" role="group" aria-label="Mode">
+        <button type="button" class="tab" data-mode="quick" aria-pressed="true">Quick self-check</button>
+        <button type="button" class="tab" data-mode="data" aria-pressed="false">My data (CSV)</button>
+      </div>
+
+      <div id="mode-quick">
+        <div class="grid">
+          <section class="panel" aria-label="Health questions">
+            <div class="panelHead">
+              <h2 class="panelTitle">Nine quick questions</h2>
+              <p class="panelMeta">Self-reported, not data-verified</p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="hcRevenue">Revenue at risk from stockouts</label>
+                <select class="select" id="hcRevenue" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60" selected>Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="hcCover">SKUs below lead-time cover</label>
+                <select class="select" id="hcCover" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60" selected>Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="hcAged">Aged or excess share of stock value</label>
+                <select class="select" id="hcAged" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60" selected>Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="hcDead">Dead-stock share of stock value</label>
+                <select class="select" id="hcDead" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60" selected>Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="hcCoverage">At-risk SKUs with nothing on order</label>
+              <select class="select" id="hcCoverage" data-quick>
+                <option value="95">Very low</option>
+                <option value="80">Low</option>
+                <option value="60" selected>Moderate</option>
+                <option value="35">High</option>
+                <option value="10">Very high</option>
+              </select>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="hcCost">SKUs missing a cost</label>
+                <select class="select" id="hcCost" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60" selected>Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="hcDup">Duplicate or drifting SKUs</label>
+                <select class="select" id="hcDup" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80" selected>Low</option>
+                  <option value="60">Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="hcConc">Value held by your top 20% of SKUs</label>
+                <select class="select" id="hcConc" data-quick>
+                  <option value="95">Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60" selected>Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="hcData">How stale is your inventory data?</label>
+                <select class="select" id="hcData" data-quick>
+                  <option value="95" selected>Very low</option>
+                  <option value="80">Low</option>
+                  <option value="60">Moderate</option>
+                  <option value="35">High</option>
+                  <option value="10">Very high</option>
+                </select>
+              </div>
+            </div>
+            <p class="help">This is a self-rating. The data mode below computes the same five dimensions from your export instead, and both use the same bands.</p>
+          </section>
+
+          <section class="receipt" aria-label="Health score">
+            <div id="hc-receipt" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="mode-data" hidden>
+        <div class="stack">
+          <section class="panel" aria-label="Health data upload">
+            <div class="panelHead">
+              <h2 class="panelTitle">Upload a CSV</h2>
+              <p class="panelMeta">Computed from your file</p>
+            </div>
+            <div class="downloadRow">
+              <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+              <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+            </div>
+            <p class="help">Columns: sku, on_hand, available, on_order, unit_cost, price, units_sold_90d, days_since_last_sale. Available and on_order are optional; without on_order the reorder-coverage dimension is omitted and weights renormalise. Any dimension with a zero or missing denominator (no stock value or no trailing revenue) is also omitted and the remaining weights renormalise.</p>
+            <div class="field">
+              <label class="label" for="hc-file">CSV file</label>
+              <input id="hc-file" class="fileInput" type="file" accept=".csv,text/csv">
+              <p class="dropHint" id="hc-hint">No file selected.</p>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="hcLead">Lead time</label>
+                <input class="input" id="hcLead" type="number" min="0" value="30">
+              </div>
+              <div class="field">
+                <label class="label" for="hcSafety">Safety days</label>
+                <input class="input" id="hcSafety" type="number" min="0" value="14">
+              </div>
+              <div class="field">
+                <label class="label" for="hcTarget">Target cover</label>
+                <input class="input" id="hcTarget" type="number" min="1" value="60">
+              </div>
+            </div>
+            <div id="hc-error" aria-live="polite"></div>
+          </section>
+
+          <div id="hc-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>This is a classification, not an audit or a benchmark. Runs entirely in your browser; nothing is uploaded.</p>
+      <p><a href="https://getinventoryx.com/tool/inventory-health-check" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

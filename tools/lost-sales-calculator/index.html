@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost Sales Calculator — free inventory tool | InventoryX</title>
+  <meta name="description" content="Estimate the units, revenue and margin lost to days out of stock, and the ad spend that ran against a product nobody could buy.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../../index.html">InventoryX</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../index.html">Tools</a>
+        <a href="../../templates/index.html">Templates</a>
+        <a href="https://getinventoryx.com" rel="noopener">getinventoryx.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Lost Sales Calculator</span>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Free tool · No. 05</p>
+      <h1>Lost Sales Calculator</h1>
+      <p class="hero__sub">What did running out actually cost? Compute it from in-stock velocity, not from a made-up average.</p>
+    </header>
+
+    <div class="tool">
+      <div class="tabs" role="group" aria-label="Mode">
+        <button type="button" class="tab" data-mode="single" aria-pressed="true">Single SKU</button>
+        <button type="button" class="tab" data-mode="batch" aria-pressed="false">Whole catalogue</button>
+      </div>
+
+      <div id="mode-single">
+        <div class="gridWide">
+          <section class="panel" aria-label="Lost sales inputs">
+            <div class="panelHead">
+              <h2 class="panelTitle">Your numbers</h2>
+              <p class="panelMeta">In-stock velocity only</p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="lsUnits">Units sold</label>
+                <input class="input" id="lsUnits" type="number" min="0" value="240">
+              </div>
+              <div class="field">
+                <label class="label" for="lsDays">Period days</label>
+                <input class="input" id="lsDays" type="number" min="1" value="90">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="lsOos">Days out of stock</label>
+                <input class="input" id="lsOos" type="number" min="0" value="14">
+              </div>
+              <div class="field">
+                <label class="label" for="lsPrice">Price</label>
+                <input class="input" id="lsPrice" type="number" min="0" step="0.01" value="24.00">
+              </div>
+              <div class="field">
+                <label class="label" for="lsCost">Unit cost</label>
+                <input class="input" id="lsCost" type="number" min="0" step="0.01" value="9.50">
+              </div>
+            </div>
+            <div class="rowThree">
+              <div class="field">
+                <label class="label" for="lsAd">Daily ad spend</label>
+                <input class="input" id="lsAd" type="number" min="0" step="0.01" value="12.00">
+              </div>
+              <div class="field">
+                <label class="label" for="lsCapture">Capture rate %</label>
+                <input class="input" id="lsCapture" type="number" min="0" max="100" value="100">
+              </div>
+              <div class="field">
+                <label class="label" for="lsLead">Lead time</label>
+                <input class="input" id="lsLead" type="number" min="0" value="30">
+              </div>
+            </div>
+            <p class="help">Capture rate is the share of in-stock demand you assume was lost. 100% is the conservative revenue view; lower it if buyers likely waited or substituted.</p>
+          </section>
+
+          <section class="receipt" aria-label="Lost sales result">
+            <div id="ls-receipt" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="mode-batch" hidden>
+        <div class="stack">
+          <section class="panel" aria-label="Lost sales upload">
+            <div class="panelHead">
+              <h2 class="panelTitle">Upload a CSV</h2>
+              <p class="panelMeta">One row per SKU</p>
+            </div>
+            <div class="downloadRow">
+              <button type="button" class="button--secondary" id="sample-btn">Download sample CSV</button>
+              <button type="button" class="button--secondary" id="blank-btn">Download blank CSV</button>
+            </div>
+            <p class="help">Columns: sku, units_sold, period_days, oos_days, price, unit_cost, daily_ad_spend, capture_rate. Only sku and units_sold are required.</p>
+            <div class="field">
+              <label class="label" for="ls-file">CSV file</label>
+              <input id="ls-file" class="fileInput" type="file" accept=".csv,text/csv">
+              <p class="dropHint" id="ls-hint">No file selected.</p>
+            </div>
+            <div id="batch-error" aria-live="polite"></div>
+          </section>
+
+          <div id="batch-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="tool-footer">
+      <p>Lost units use in-stock velocity and the capture rate you choose. Every figure is an estimate, not a platform total. Runs entirely in your browser.</p>
+      <p><a href="https://getinventoryx.com/tool/lost-sales-calculator" rel="noopener">Open this tool on getinventoryx.com ↗</a></p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 InventoryX.</span>
+      <span><a href="https://getinventoryx.com" rel="noopener">getinventoryx.com</a></span>
+    </div>
+  </footer>
+
+  <script src="../shared/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
